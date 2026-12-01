@@ -169,7 +169,7 @@ async function renderConsole(){
     devErreurs = rowsToCamel(data || []);
   }catch(_e){ devErreurs = []; }
   pageEcoles = 1;
-  renderVueEcoles();
+  renderOngletConsole();   // console-pilote.js : Tour de contrôle par défaut
 }
 
 function filtrerEcoles(valeur){
@@ -263,6 +263,8 @@ function renderVueEcoles(){
       <td><span class="badge ${e.actif!==false?'green':'red'}">${e.actif!==false?'Active':'Suspendue'}</span></td>
       <td>${e.accesSupportDeveloppeur ? `<span class="badge blue">🔓 Accès accordé</span>` : `<span class="hint">Aucun accès</span>`}</td>
       <td style="white-space:nowrap;">
+        <button class="btn sm" onclick="ouvrirPiloterEcole('${e.id}')">🎛️ Piloter</button>
+        <button class="btn secondary sm" onclick="ouvrirAbonnement('${e.id}')">💰 Abonnement</button>
         <button class="btn secondary sm" onclick="ouvrirLiensApplications('${e.id}', '${escapeHtml(e.nomEcole).replace(/'/g,"\\'")}')">📲 Applications</button>
         <button class="btn secondary sm" onclick="ouvrirModifierEcoleForm('${e.id}')">✏️ Modifier</button>
         ${e.accesSupportDeveloppeur ? `<button class="btn secondary sm" onclick="inspecterEcole('${e.id}', '${escapeHtml(e.nomEcole).replace(/'/g,"\\'")}')">🔍 Inspecter</button>` : ''}
@@ -284,8 +286,8 @@ function renderVueEcoles(){
 
   $('#viewContainer').innerHTML = `
   <div class="view active">
+    ${barreOnglets()}
     ${renderSanteEcoles()}
-    ${renderErreursRecentes()}
     <div class="panel">
       <div class="panel-head">
         <div><h2>🏫 Écoles clientes</h2><div class="sub">${filtrees.length} école(s)${terme ? ` sur ${devEcoles.length} au total` : ''}</div></div>
@@ -473,6 +475,8 @@ const LABELS_ACTION_JOURNAL_DEV = {
   creation_ecole: '🆕 Création école', suppression_ecole: '🗑️ Suppression école',
   suspension_ecole: '⏸️ Suspension école', reactivation_ecole: '▶️ Réactivation école',
   modification_ecole: '✏️ Modification infos école',
+  reglage_a_distance: '🎛️ Réglage à distance', ajout_compte_ecole: '👤 Compte ajouté', lien_mot_de_passe: '✉️ Lien de nouveau mot de passe',
+  message_direction: '📣 Message à la direction', contrat_abonnement: '📄 Contrat d’abonnement', paiement_abonnement: '💰 Paiement d’abonnement',
   configuration_paiement_en_ligne: '💳 Config. paiement en ligne',
 };
 async function voirJournalConsoleDev(){

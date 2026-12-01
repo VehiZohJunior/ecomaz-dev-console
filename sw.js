@@ -4,7 +4,7 @@
    (elle a de toute façon besoin d'internet pour agir sur les écoles du
    cloud — ceci ne fait que permettre à l'interface de s'afficher).
    ========================================================================= */
-const CACHE_NAME = 'ecomaz-dev-console-shell-v15';
+const CACHE_NAME = 'ecomaz-dev-console-shell-v16';
 const SHELL_FILES = [
   './',
   './index.html',
@@ -16,6 +16,7 @@ const SHELL_FILES = [
   './theme.css',
   './theme.min.js',
   './style.css',
+  './console-pilote.js',
   './app-dev.js',
   './config.js',
   './supabase-client.js',
