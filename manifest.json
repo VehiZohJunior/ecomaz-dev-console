@@ -1,16 +1,42 @@
 {
+  "id": "./?app=consodevecomaz",
   "name": "ConsoDevEcoMaZ",
   "short_name": "ConsoDevEcoMaZ",
-  "description": "Gestion technique des écoles clientes EcoMaZ",
-  "start_url": "./",
+  "description": "Console développeur EcoMaZ : gestion technique des écoles clientes",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./?source=application",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#14392d",
-  "orientation": "portrait-primary",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#0B1640",
+  "theme_color": "#0B1640",
+  "orientation": "any",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

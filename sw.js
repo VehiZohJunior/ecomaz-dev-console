@@ -4,7 +4,7 @@
    (elle a de toute façon besoin d'internet pour agir sur les écoles du
    cloud — ceci ne fait que permettre à l'interface de s'afficher).
    ========================================================================= */
-const CACHE_NAME = 'ecomaz-dev-console-shell-v14';
+const CACHE_NAME = 'ecomaz-dev-console-shell-v15';
 const SHELL_FILES = [
   './',
   './index.html',
@@ -22,6 +22,7 @@ const SHELL_FILES = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
+  './icon-maskable-512.png',
 ];
 
 self.addEventListener('install', (event) => {

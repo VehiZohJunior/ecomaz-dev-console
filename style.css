@@ -872,3 +872,10 @@ td:has(> .amount), th.montant{ text-align:right; }
   animation:em-toast 460ms var(--em-ease-back) both; }
 .bandeau-maj button{ background:var(--em-gold-400); color:var(--em-green-900); border:none; border-radius:12px; min-height:40px; padding:0 14px; font:900 var(--em-fs-14) var(--em-font); cursor:pointer; flex-shrink:0; }
 @media print{ .bandeau-maj{ display:none !important; } }
+
+/* Installation de la console (01/12/2026) */
+.btn-install-login{ display:block; width:100%; margin-top:12px; min-height:var(--tap, 48px); background:transparent !important; color:var(--primary) !important; border:2px solid var(--primary) !important; }
+.btn-install-login:hover{ background:var(--primary-soft, rgba(0,0,0,.04)) !important; }
+.hint-install{ margin-top:8px; font-size:13px; color:var(--text-dim); line-height:1.45; }
+.etapes-install{ margin:10px 0; padding-left:22px; line-height:1.6; }
+.etapes-install li{ margin-bottom:6px; }

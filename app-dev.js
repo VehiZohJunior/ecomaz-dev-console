@@ -72,12 +72,15 @@ function renderLoginGate(error, loading){
         <div class="pin-error">${error ? escapeHtml(error) : ''}</div>
         <button class="btn" type="submit" style="width:100%;margin-top:14px;" ${loading?'disabled':''}>${loading?'Connexion…':'Se connecter'}</button>
       </form>
+      ${consoleInstallee() ? '' : `<button type="button" class="btn-install btn-install-login" onclick="installerConsole()">📲 Télécharger l’application ConsoDevEcoMaZ</button>
+      <div class="hint-install">Installez la console sur ce téléphone ou cet ordinateur : elle s’ouvrira d’un seul toucher, comme une application.</div>`}
     </div>`;
 }
 function showLoginGate(error){
   $('#appRoot').style.display = 'none';
   $('#loginGate').classList.add('open');
   $('#loginGate').innerHTML = renderLoginGate(error);
+  majBoutonsInstallation();
 }
 
 async function handleLoginSubmit(ev){
@@ -784,33 +787,58 @@ window.addEventListener('error', (ev) => { journaliserErreurClient(ev.message, e
 window.addEventListener('unhandledrejection', (ev) => { journaliserErreurClient('Promise rejetée : ' + (ev.reason?.message || ev.reason), ev.reason?.stack); });
 
 /* ---------------------------------------------------------------------
-   INSTALLATION DE L'APPLICATION (PWA)
+   INSTALLATION DE L'APPLICATION (PWA) — 01/12/2026
+   Le bouton « Télécharger l'application » est toujours visible (écran de
+   connexion et barre du haut), sauf quand la console est déjà installée.
+   Chrome / Edge Android et ordinateur : la fenêtre d'installation s'ouvre.
+   iPhone, ou navigateur sans invite : la marche à suivre s'affiche.
    --------------------------------------------------------------------- */
 let deferredInstallPrompt = null;
+function consoleInstallee(){
+  try{ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }catch(_e){ return false; }
+}
+function majBoutonsInstallation(){
+  const cache = consoleInstallee();
+  document.querySelectorAll('#btnInstallApp, .btn-install-login, .hint-install').forEach(b => { b.style.display = cache ? 'none' : ''; });
+}
+function aideInstallationConsole(){
+  const ua = navigator.userAgent || '';
+  const iphone = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  const android = /Android/i.test(ua);
+  const edge = /Edg\//.test(ua);
+  if(iphone) return `<ol class="etapes-install"><li>Ouvrez ce lien dans <strong>Safari</strong>.</li><li>Touchez le bouton <strong>Partager</strong> (carré avec une flèche vers le haut).</li><li>Touchez <strong>« Sur l’écran d’accueil »</strong>, puis <strong>Ajouter</strong>.</li><li>L’icône <strong>ConsoDevEcoMaZ</strong> apparaît sur l’écran d’accueil.</li></ol>`;
+  if(android) return `<ol class="etapes-install"><li>Ouvrez ce lien dans <strong>Chrome</strong>.</li><li>Touchez les <strong>3 points ⋮</strong> en haut à droite.</li><li>Touchez <strong>« Installer l’application »</strong> (ou « Ajouter à l’écran d’accueil »), puis <strong>Installer</strong>.</li><li>L’icône <strong>ConsoDevEcoMaZ</strong> apparaît avec vos applications.</li></ol>`;
+  return `<ol class="etapes-install"><li>Ouvrez ce lien dans <strong>${edge ? 'Edge' : 'Chrome'}</strong>.</li><li>Dans la barre d’adresse, à droite, cliquez sur l’icône <strong>Installer</strong> (un petit écran avec une flèche ⤓ ou un ⊕).</li><li>Sinon : menu <strong>${edge ? '… → Applications → Installer ce site en tant qu’application' : '⋮ → Caster, enregistrer et partager → Installer la page en tant qu’application'}</strong>.</li><li>Cliquez sur <strong>Installer</strong> : ConsoDevEcoMaZ s’ouvre dans sa propre fenêtre et apparaît dans le menu Démarrer.</li></ol>`;
+}
+async function installerConsole(){
+  if(consoleInstallee()){ toast('ConsoDevEcoMaZ est déjà installée sur cet appareil'); return; }
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    const choix = await deferredInstallPrompt.userChoice.catch(() => null);
+    deferredInstallPrompt = null;
+    if(choix && choix.outcome === 'accepted') toast('Installation en cours…');
+    return;
+  }
+  openModal('📲 Installer ConsoDevEcoMaZ', `<p>Pour avoir la console comme une application :</p>${aideInstallationConsole()}
+    <p class="hint-install">L’adresse à ouvrir : <strong>vehizohjunior.github.io/ecomaz-dev-console</strong></p>
+    <div style="text-align:right;margin-top:12px;"><button class="btn" type="button" onclick="closeModal()">J’ai compris</button></div>`);
+}
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
-  const btn = $('#btnInstallApp');
-  if(btn) btn.style.display = '';
+  majBoutonsInstallation();
 });
 window.addEventListener('appinstalled', () => {
   deferredInstallPrompt = null;
-  const btn = $('#btnInstallApp');
-  if(btn) btn.style.display = 'none';
+  majBoutonsInstallation();
+  toast('ConsoDevEcoMaZ est installée');
 });
 
 /* ---------------------------------------------------------------------
    INITIALISATION
    --------------------------------------------------------------------- */
 (async function init(){
-  const btnInstall = $('#btnInstallApp');
-  if(btnInstall) btnInstall.addEventListener('click', async () => {
-    if(!deferredInstallPrompt) return;
-    deferredInstallPrompt.prompt();
-    await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-    btnInstall.style.display = 'none';
-  });
+  majBoutonsInstallation();
   if('serviceWorker' in navigator){
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
   }
